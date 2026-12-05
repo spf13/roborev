@@ -92,7 +92,7 @@ func (cw *ConfigWatcher) Start(ctx context.Context) error {
 		return nil
 	}
 
-	watcher, err := fsnotify.NewWatcher()
+	watcher, err := fsnotify.NewWatcher() //nolint:forbidigo // kits-first backlog: L1 watchkit
 	if err != nil {
 		return err
 	}

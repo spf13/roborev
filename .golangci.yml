@@ -28,12 +28,34 @@ linters:
           msg: keep uuid.UUID until a foreign text boundary; name that boundary in the nolint comment
         - pattern: '^uuid\.Parse$'
           msg: keep uuid.UUID until a foreign text boundary; name that boundary in the nolint comment
+        # kits first (kit-research lint/kits-first.yml on branch spf13/kits-lint until merged)
+        - pattern: '^fsnotify\.New(Buffered)?Watcher$'
+          msg: "use watchkit.New, see KITS.md"
     depguard:
       rules:
         main:
           deny:
             - pkg: github.com/google/uuid
               desc: use Go 1.27's uuid package
+        # kits first (kit-research lint/kits-first.yml on branch spf13/kits-lint until merged)
+        kits-first:
+          deny:
+            - pkg: github.com/sashabaranov/go-openai
+              desc: "use llmkit/chat or llmkit/decide, see KITS.md"
+            - pkg: github.com/openai/openai-go
+              desc: "use llmkit/chat or llmkit/decide, see KITS.md"
+            - pkg: github.com/rwcarlsen/goexif
+              desc: "use photokit/meta instead of goexif, see KITS.md"
+            - pkg: github.com/dsoprea/go-exif
+              desc: "use photokit/meta instead of dsoprea/go-exif, see KITS.md"
+            - pkg: github.com/evanoberholster/imagemeta
+              desc: "use photokit/meta instead of evanoberholster/imagemeta, see KITS.md"
+            - pkg: github.com/bep/imagemeta
+              desc: "use photokit/meta instead of bep/imagemeta, see KITS.md"
+            - pkg: github.com/spf13/keygrant-go
+              desc: "use licensekit.NewKeyGrant, see KITS.md"
+            - pkg: github.com/natefinch/atomic
+              desc: "use fileflow.ReplaceBytes or fileflow.ReplaceFunc, see KITS.md"
   exclusions:
     generated: lax
     presets:
@@ -48,6 +70,11 @@ linters:
       - linters:
           - modernize
         text: "omitzero:"
+      # Kits-first guard is app code only: test fakes import the banned clients.
+      - linters:
+          - depguard
+          - forbidigo
+        path: _test\.go
     paths:
       - third_party$
       - builtin$
