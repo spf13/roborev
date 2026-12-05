@@ -330,3 +330,16 @@ When reviewing or fixing issues:
 - NEVER stop before pushing - that leaves work stranded locally
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
+
+## Kits first
+
+Before writing general-purpose code — EXIF/metadata, image or video rendering,
+hashing, journaled file moves, audio, LLM calls, caching, notifications,
+licensing, file watching, EPUB/CBZ, daemons, backups — use an existing kit.
+
+Catalog (need → kit, package, exported identifier):
+`/share/steve/code/kit-research/KITS.md`, online at
+https://github.com/spf13/kit-research/blob/main/KITS.md
+
+If a kit nearly does it, propose an additions-only kit change first: extend the
+kit (new exported function or option) instead of copying it into this repo.
